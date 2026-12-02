@@ -7,6 +7,7 @@ include(cmake/CcpTargetConfigurations.cmake)
 include(cmake/CcpDocsGenerator.cmake)
 include(cmake/CcpPackageConfigHelpers.cmake)
 include(cmake/CcpBuildConfigurations.cmake)
+include(cmake/CcpVersionInfo.cmake)
 
 find_package(carbon-blueexposure REQUIRED CONFIG)
 find_package(carbon-blue REQUIRED CONFIG)
@@ -47,6 +48,7 @@ set_target_properties(EveLocalization PROPERTIES
     CXX_VISIBILITY_PRESET hidden
     OUTPUT_NAME "_evelocalization"
 )
+ccp_add_version_header(EveLocalization NAME localization)
 
 if(APPLE)
     enable_language(OBJCXX)
@@ -117,6 +119,9 @@ if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
                 RUNTIME DESTINATION bin/${CCP_PLATFORM}/${CCP_ARCHITECTURE}/${CCP_TOOLSET}/
         )
 
+        # Install rule for the generated version header
+        install(FILES ${CARBON_LOCALIZATION_VERSION_HEADER} DESTINATION include)
+
         # Install python package
         install(DIRECTORY python/ DESTINATION python
                 FILES_MATCHING
@@ -132,6 +137,9 @@ if(CMAKE_PROJECT_NAME STREQUAL PROJECT_NAME)
                 LIBRARY DESTINATION lib/
                 RUNTIME DESTINATION bin/
         )
+
+        # Install rule for the generated version header
+        install(FILES ${CARBON_LOCALIZATION_VERSION_HEADER} DESTINATION include)
 
         # Install python package
         install(DIRECTORY python/eveLocalization DESTINATION bin/python)

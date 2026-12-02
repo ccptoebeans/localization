@@ -7,6 +7,7 @@
 #include "localization.h"
 
 #include "parser.h"
+#include "carbon_localization_version.h"
 
 const char* g_moduleName = "_evelocalization";
 LocalizationSettings g_settings;
@@ -648,7 +649,13 @@ static PyObject* StartDLL()
 						  BlueRegistration::GetClassRegs(), 
 						  BlueRegistration::GetFuncRegs(), 
 						  BlueRegistration::GetEnumRegs() );
-	
+
+	if ( PyModule_AddStringConstant( module, "__version__", CARBON_LOCALIZATION_VERSION ) < 0 )
+	{
+		Py_DECREF( module );
+		return nullptr;
+	}
+
 	//Init 3rd party libs here.
 
 	return module;
